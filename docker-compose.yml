@@ -1,0 +1,20 @@
+# Point your App Search clients at http://localhost:3002 - no client code changes.
+services:
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:9.4.1
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - ES_JAVA_OPTS=-Xms1g -Xmx1g
+    volumes: [esdata:/usr/share/elasticsearch/data]
+  appsearch:
+    image: ghcr.io/mattbusel/appsearch-shim:latest
+    depends_on: [elasticsearch]
+    ports: ["3002:3002"]
+    environment:
+      ELASTICSEARCH_URL: http://elasticsearch:9200
+      APPSEARCH_PRIVATE_KEYS: ${APPSEARCH_PRIVATE_KEYS:?set your private-... key(s)}
+      APPSEARCH_SEARCH_KEYS: ${APPSEARCH_SEARCH_KEYS:-}
+      APPSEARCH_SHIM_LICENSE: ${APPSEARCH_SHIM_LICENSE:-}
+volumes:
+  esdata:

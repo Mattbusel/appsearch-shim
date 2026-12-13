@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "scripts": {"test": "node searchui.test.js"},
+  "dependencies": {"@elastic/search-ui-app-search-connector": "^1.24.1"}
+}
